@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            font-family: serif;
+            background: white;
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 120px;
+            transition: background 1s, color 1s;
+        }
+
+        div{
+            text-align: center;
+            background: milwhite;
+            padding: 12px 12px 12px 12px;
+           border: 1px solid black;
+           border-radius: 12px;
+           margin-top: 20px;
+        }
+
+        .dark-mode div{
+            border-color: aliceblue;
+        }
+        .dark-mode{
+            background: black;
+            color: white;
+             /* border: 1px solid rgb(253, 253, 253); */
+        }
+        button{
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body><div>
+    <h1>Welcome to my html page </h1>
+    <p>this page was dedicated to change the theam</p>
+    <button onclick=changtheam();> Dork theam mode</button>
+    </div>
+
+    <script>
+        function changtheam(){
+            document.body.classList.toggle("dark-mode");
+        }       
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(21deg, #2ba3da, #08bcfd);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .container {
+            text-align: center;
+        }
+        .choices {
+            border-radius: 20px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            border:2px solid #099cfe;
+            height: inherit;
+        }
+        .score{
+            margin: 12px 12px;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+
+        }
+        table, th, td {
+           
+            padding-left:  19px;
+            padding-right: 19px;
+            padding-bottom: 0px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        #options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .choice-btn{
+            background-color: rgba(50, 130, 135, 0.2);
+            border: 2px solid #fff;
+            border-radius: 12px;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            user-select: none;
+            min-width: 110px;
+        }
+        .choice-btn:active{
+            background-color: rgba(70, 36, 149, 0.2);
+            transform: scale(1.5);
+        }
+        .choice-btn:hover{
+            background-color: rgba(64, 165, 190, 0.6);
+            border: 2px solid #fff;
+            border-radius: 12px;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            user-select: none;
+            min-width: 110px;
+        }
+        .result {
+            background-color: rgba(129, 143, 155, 0.3);
+            padding: 20px 30px;
+            margin-left: 18%;
+            margin-top: 19px;
+            
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            max-width: 300px;
+            box-shadow: 0 8px 20px rgba(69, 1, 1, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id =heading>Rock Paper Scissors Game</h1>
+        <div class="choices">
+            <div id="options">
+            <button class="choice-btn" onclick="playGame('rock')">Rock</button>
+            <button class="choice-btn" onclick="playGame('paper')">Paper</button>
+            <button class="choice-btn" onclick="playGame('scissors')">Scissors</button>
+                </div>
+        <div class="result" id="result">
+            <p>Make your choice to start the game!</p>
+        </div>
+    <div class="score">
+        <table>
+            <tr>
+                <th>Your Score</th>
+                <th>Computer Score</th>
+                <th>TieScore</th>
+            </tr>
+            
+            <tr>
+                <td id="userScore">0</td>
+                <td id="computerScore">0</td>
+                <td id="tieScore">0</td>
+        </table>
+    </div> </div>
+    </div>
+    
+    <!-- js  -->
+
+    <script>
+        let userScore = 0;
+        let computerScore = 0;
+        let tieScore = 0;
+
+        function playGame(userChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+            let resultText = '';
+
+            if (userChoice === computerChoice) {
+                resultText = `It's a tie! You both chose ${userChoice}.`;
+                tieScore++;
+            } else if (
+                (userChoice === 'rock' && computerChoice === 'scissors') ||
+                (userChoice === 'paper' && computerChoice === 'rock') ||
+                (userChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                resultText = `You win! ${userChoice} beats ${computerChoice}.`;
+                userScore++;
+            } else {
+                resultText = `You lose! ${computerChoice} beats ${userChoice}.`;
+                computerScore++;
+            }
+
+            document.getElementById('result').innerHTML = `<p>${resultText}</p>`;
+            document.getElementById('userScore').textContent = userScore;
+            document.getElementById('computerScore').textContent = computerScore;
+            document.getElementById('tieScore').textContent = tieScore;
+        }
+
+    </script>
+</body>
+</html>

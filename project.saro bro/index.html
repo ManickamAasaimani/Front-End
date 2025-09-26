@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #fff;
+      margin: 5px 0;
+      padding: 10px;
+      border-left: 5px solid #4CAF50;
+      display: flex;
+      justify-content: space-between;
+    }
+    .remove {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px;
+      cursor: pointer;
+      border: rgb(121, 10, 10);;
+      border-radius: 12px;
+      width: 50px;
+    }
+    #button:hover{
+        background: rgb(113, 219, 113);
+        width: 65px;
+
+    }
+    #main{
+        background: rgb(163, 201, 163);
+        width: 400px;
+        height: inherit;
+        border: #4CAF50 solid 10px;
+    }
+
+  </style>
+</head>
+<body>
+    <div id="main">
+  <h2> To-Do List</h2>
+  <input type="text" id="taskInput" placeholder="Enter a task">
+  <button id = "button"onclick="addTask()">Add</button>
+  <ul id="taskList"></ul>
+</div>
+  <script>
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const task = input.value.trim();
+      if (task === "") return;
+
+      const li = document.createElement("li");
+      li.innerHTML = `${task} <button class="remove" onclick="removeTask(this)">delet</button>`;
+      document.getElementById("taskList").appendChild(li);
+      input.value = "";
+    }
+
+    function removeTask(button) {
+      button.parentElement.remove();
+    }
+    input.addEventListener("keypress",(event)=>{
+        if(event.key=="Enter"){
+            addTask();
+        }
+    });
+  </script>
+</body>
+</html>
